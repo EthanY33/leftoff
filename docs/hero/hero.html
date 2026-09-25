@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>leftoff hero</title>
+<!-- Source for docs/hero.png (1280x640, rendered at 2x by docs/hero/render.js). -->
+<style>
+  @font-face { font-family: 'Geist'; src: url('Geist.ttf'); font-weight: 100 900; }
+  @font-face { font-family: 'Geist Mono'; src: url('GeistMono.ttf'); font-weight: 100 900; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 640px; background: #120f17; color: #f4f1de; font-family: 'Geist', sans-serif; overflow: hidden; }
+  .glow { position: absolute; inset: 0; background: radial-gradient(700px 380px at 78% 20%, rgba(95,215,215,.10), transparent 70%), radial-gradient(600px 400px at 10% 100%, rgba(207,157,255,.08), transparent 70%); }
+  .left { position: absolute; left: 88px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; width: 560px; }
+  .word { font: 700 104px/1 'Geist', sans-serif; letter-spacing: -.05em; }
+  .word i { color: #5fd7d7; font-style: normal; }
+  .tag { margin-top: 22px; font: 400 30px/1.25 'Geist', sans-serif; color: #b8b3c9; letter-spacing: -.01em; }
+  .tag b { color: #f4f1de; font-weight: 500; }
+  .cmd { margin-top: 40px; display: inline-flex; flex-direction: column; gap: 10px; font: 400 17px/1 'Geist Mono', monospace; color: #d4d4d8; padding: 20px 24px; white-space: nowrap; border-radius: 16px; background: #1b1722; border: 1px solid #2f293a; align-self: flex-start; }
+  .cmd span { color: #5fd7d7; margin-right: 12px; }
+
+  .scene { position: absolute; left: 640px; top: 0; width: 640px; height: 640px; }
+  svg.rod { position: absolute; left: 0; top: 0; width: 640px; height: 640px; overflow: visible; }
+  .pet { position: absolute; left: 70px; top: 283px; width: 117px; height: 65px; shape-rendering: crispEdges; }
+  .pet rect { fill: #d77757; }
+  .pet .eye { fill: #0c0c0c; }
+  .ledge { position: absolute; left: 40px; top: 322px; width: 280px; height: 6px; border-radius: 3px; background: #2f293a; }
+  .card { position: absolute; left: 262px; top: 345px; width: 330px; transform: rotate(3deg); transform-origin: 50% 0; border-radius: 16px; background: #1b1722; border: 1px solid #3a3346; box-shadow: 0 24px 60px rgba(0,0,0,.45); padding: 22px 24px 20px; font: 400 15px/1.55 'Geist Mono', monospace; color: #a1a1aa; }
+  .card::before { content: ''; position: absolute; left: 50%; top: -9px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; border: 3px solid #e4e4e7; background: #120f17; }
+  .card h3 { font: 600 17px/1.3 'Geist Mono', monospace; color: #f4f1de; margin-bottom: 10px; }
+  .card b { color: #d4d4d8; font-weight: 600; }
+  .card .next { color: #5fd7d7; }
+  .card .next b { color: #5fd7d7; }
+</style>
+</head>
+<body>
+  <div class="glow"></div>
+  <div class="left">
+    <div class="word">leftoff<i>.</i></div>
+    <div class="tag">Claude Code remembers<br /><b>where you left off.</b></div>
+    <div class="cmd">
+      <div><span>&gt;</span>/plugin marketplace add EthanY33/leftoff</div>
+      <div><span>&gt;</span>/plugin install leftoff@leftoff</div>
+    </div>
+  </div>
+  <div class="scene">
+    <div class="ledge"></div>
+    <svg class="rod" viewBox="0 0 640 640">
+      <path d="M176 305 Q 300 120 427 92" fill="none" stroke="#b08968" stroke-width="5" stroke-linecap="round" />
+      <line x1="427" y1="92" x2="427" y2="318" stroke="#d4d4d8" stroke-width="1.6" opacity=".8" />
+      <path d="M427 318 v16 a8 8 0 0 1 -16 0 l4 -4" fill="none" stroke="#e4e4e7" stroke-width="3.2" stroke-linecap="round" />
+    </svg>
+    <svg class="pet" viewBox="0 0 9 5"><rect x="1" y="0" width="7" height="3"/><rect x="0" y="1.4" width="1" height="1"/><rect x="8" y="1.4" width="1" height="1"/><rect class="eye" x="2" y="0.8" width="1" height="1"/><rect class="eye" x="6" y="0.8" width="1" height="1"/><rect x="2" y="3" width=".55" height="1.2"/><rect x="3" y="3" width=".55" height="1.2"/><rect x="5.45" y="3" width=".55" height="1.2"/><rect x="6.45" y="3" width=".55" height="1.2"/></svg>
+    <div class="card">
+      <h3># Added Free tier card</h3>
+      <div><b>Did:</b> Free tier, commit 41c6617</div>
+      <div><b>Blocked:</b> nothing</div>
+      <div class="next"><b>Next:</b> add the Pro tier card</div>
+    </div>
+  </div>
+</body>
+</html>

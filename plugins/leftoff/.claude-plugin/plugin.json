@@ -1,6 +1,6 @@
 {
   "name": "leftoff",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Claude Code remembers where you left off: /leftoff saves a short log of the session, and the next session in the same repo starts with it.",
   "author": { "name": "Ethan Yucetepe", "url": "https://github.com/EthanY33" },
   "homepage": "https://github.com/EthanY33/leftoff",

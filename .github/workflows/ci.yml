@@ -1,0 +1,21 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node: [18, 22]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: node --test test/session-start.test.js
+      - name: JSON manifests parse
+        run: node -e "for (const f of ['.claude-plugin/marketplace.json','plugins/leftoff/.claude-plugin/plugin.json','plugins/leftoff/hooks/hooks.json']) JSON.parse(require('fs').readFileSync(f,'utf8'))"
