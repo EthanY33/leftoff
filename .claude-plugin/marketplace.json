@@ -1,0 +1,18 @@
+{
+  "name": "leftoff",
+  "owner": { "name": "Ethan Yucetepe", "url": "https://github.com/EthanY33" },
+  "metadata": { "description": "leftoff: Claude Code remembers where you left off." },
+  "plugins": [
+    {
+      "name": "leftoff",
+      "source": "./plugins/leftoff",
+      "description": "/leftoff saves a short log of the session; a SessionStart hook hands the newest one to the next session in the same repo.",
+      "author": { "name": "Ethan Yucetepe", "url": "https://github.com/EthanY33" },
+      "homepage": "https://github.com/EthanY33/leftoff",
+      "repository": "https://github.com/EthanY33/leftoff",
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": ["memory", "session", "hooks", "handoff", "context"]
+    }
+  ]
+}
