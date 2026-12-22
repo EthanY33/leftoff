@@ -1,0 +1,10 @@
+# The files that decide what passes.
+/.github/                @EthanY33
+/.claude/                @EthanY33
+/scripts/check.sh        @EthanY33
+/test/                   @EthanY33
+/REVIEW.md               @EthanY33
+
+# Risky paths: these run on the machine of everybody who installed the plugin.
+/.claude-plugin/         @EthanY33
+/plugins/leftoff/        @EthanY33
