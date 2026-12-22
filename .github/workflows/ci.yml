@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   pull_request:
+permissions:
+  contents: read
 jobs:
   test:
     strategy:
@@ -16,6 +18,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
-      - run: node --test test/session-start.test.js
-      - name: JSON manifests parse
-        run: node -e "for (const f of ['.claude-plugin/marketplace.json','plugins/leftoff/.claude-plugin/plugin.json','plugins/leftoff/hooks/hooks.json']) JSON.parse(require('fs').readFileSync(f,'utf8'))"
+      - run: bash scripts/check.sh
+        shell: bash
+
+  # The job the branch rules require. A skipped job counts as passed, so this one
+  # always runs, and it fails unless every job above passed.
+  check:
+    needs: test
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "$RESULT" = success
+        env:
+          RESULT: ${{ needs.test.result }}
